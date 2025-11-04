@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Input Nilai Mahasiswa</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-graduation-cap"></i> Aplikasi Input Nilai Mahasiswa</h1>
+                <p class="text-muted">Sistem Manajemen Nilai Berbasis Web</p>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+            
+            <!-- Form Input Section -->
+            <div class="form-section">
+                <h3 class="mb-4"><i class="fas fa-edit"></i> Form Input Nilai</h3>
+                <form id="gradeForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nim" class="form-label">NIM <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nim" placeholder="Masukkan NIM" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="nama" class="form-label">Nama Mahasiswa <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nama" placeholder="Masukkan Nama" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="mataKuliah" class="form-label">Mata Kuliah <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="mataKuliah" placeholder="Masukkan Mata Kuliah" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="nilai" class="form-label">Nilai <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="nilai" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan Nilai
+                        </button>
+                        <button type="button" class="btn btn-success" id="btnLoadData">
+                            <i class="fas fa-sync-alt"></i> Tampilkan Data Nilai
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Memuat data...</p>
+            </div>
+            
+            <!-- Table Section -->
+            <div class="table-section">
+                <h3 class="mb-3"><i class="fas fa-table"></i> Data Nilai Mahasiswa</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama</th>
+                                <th>Mata Kuliah</th>
+                                <th>Nilai</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    Belum ada data. Klik "Tampilkan Data Nilai" untuk memuat data dari Firebase.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Firebase SDK (Modular) -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="grade-model.js"></script>
+    <script type="module" src="grade-controller.js"></script>
+    <script type="module" src="grade-view.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
